@@ -18,19 +18,21 @@ OTEL_EXPORTER_OTLP_HEADERS="Authorization=<your-write-token>"
 ```
 * URL should use "eu" instead of "us" for the region if applicable
 
-~~
-
-Also add to `.Rprofile` (only required for dev Shiny version):
-
-```r
-options(shiny.otel.bind = "all")
-```
-~~
-
 4. In R, install dependencies:
 
 ```r
-pak::pak(c("bslib", "mirai", "otel", "r-lib/otelsdk", "rstudio/promises", "rstudio/shiny@feat/otel"))
+pak::pak(
+  c(
+    "otel",
+    "otelsdk",
+    "rstudio/shiny#4269", # "rstudio/shiny@c3f414b"
+    "rstudio/promises", # "rstudio/promises@870ea76"
+    "mirai",
+    "bslib"
+  ),
+  upgrade = TRUE,
+  ask = FALSE
+)
 ```
 
 ## Demonstration - using Pydantic Logfire
@@ -168,19 +170,21 @@ This can't just be set within an R session as needs to apply to all new processe
 OTEL_TRACES_EXPORTER=http
 ```
 
-~~
-
-Also add to `.Rprofile` (only required for dev Shiny version):
-
-```r
-options(shiny.otel.bind = "all")
-```
-~~
-
 5. In R, install dependencies:
 
 ```r
-pak::pak(c("bslib", "mirai", "otel", "r-lib/otelsdk", "rstudio/promises", "rstudio/shiny@feat/otel"))
+pak::pak(
+  c(
+    "otel",
+    "otelsdk",
+    "rstudio/shiny#4269", # "rstudio/shiny@c3f414b"
+    "rstudio/promises", # "rstudio/promises@870ea76"
+    "mirai",
+    "bslib"
+  ),
+  upgrade = TRUE,
+  ask = FALSE
+)
 ```
 
 ## Demonstration - using Jaeger
